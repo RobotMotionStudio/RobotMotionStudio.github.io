@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MotionStudio</title>
+<meta name="description" content="MotionStudio: dexterous, physics-validated motion synthesis for humanoid loco-manipulation. Rollout videos, baselines, embodiments and failure cases." />
+<link rel="icon" type="image/png" href="assets/img/favicon.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/supp.css" />
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/img/logo.png" alt="" width="28" height="28" />MotionStudio</a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    <div class="navlinks">
+      <a class="navlink" href="#gallery">Gallery</a>
+      <a class="navlink" href="#stages">Raw → physics</a>
+      <a class="navlink" href="#baselines">Baselines</a>
+      <a class="navlink" href="#embodiments">Embodiments</a>
+      <a class="navlink" href="#egocentric">Egocentric</a>
+      <a class="navlink" href="#failures">Failures</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="wrap">
+    <h1><span class="tt">MotionStudio</span>: Dexterous, Physics-Validated Motion Synthesis for Humanoid Loco-Manipulation</h1>
+    <p class="authors">René Zurbrügg<sup>*</sup>, Adria Lopez<sup>*</sup>, Tim Engelbracht, Yixiao Li, Zuria Bauer,
+      Marc Pollefeys, Marco Hutter</p>
+    <p class="affil">ETH Zürich</p>
+    <p class="note-eq"><sup>*</sup> equal contribution</p>
+    <img class="hero-logo" src="assets/img/eth_logo.svg" alt="ETH Zürich" width="180" height="29" />
+    <figure class="hero-figure"><img src="assets/img/teaser.jpg" alt="MotionStudio turns motion capture, egocentric video, text and robot data into physics-validated humanoid references." /></figure>
+  </div>
+</header>
+
+<section id="gallery" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Four source types</p>
+    <h2 class="section-title">Rollout gallery</h2>
+    <p class="section-lead">Successful references from each dataset, on the G1 with Inspire hands (Aria: BrainCo hands). Pick a source.</p>
+    <div class="tabs" id="gallery-tabs" role="tablist"></div>
+    <div id="gallery-body"></div>
+  </div>
+</section>
+
+<section id="stages" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Slide through the pipeline</p>
+    <h2 class="section-title">From raw retarget to physics</h2>
+    <p class="section-lead">Each clip in three stages, same camera, playing in sync: the <b>raw reference</b> (the human
+      motion retargeted by GMR, the comparison table's input row), MotionStudio's <b>optimized reference</b> (steered
+      diffusion, grasp optimization and tracking), and the <b>physics rollout</b> of that reference under MPPI. Drag the
+      diagonal divider across the video to compare two stages; the buttons pick which two. The translucent magenta object marks the
+      target placement. Each reference's verdict is its own physics result.</p>
+    <div class="tabs" id="stage-tabs" role="tablist"></div>
+    <div class="stage-grid" id="stage-body"></div>
+  </div>
+</section>
+
+<section id="baselines" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Same clip, every method</p>
+    <h2 class="section-title">Comparison with retargeting baselines</h2>
+    <p class="section-lead">The same randomly drawn clips under each method of the comparison table, all tracked by the
+      same MPPI controller on the same robot. Clips where every method succeeds are kept in.</p>
+    <div class="tabs" id="baseline-tabs" role="tablist"></div>
+    <div id="baseline-body"></div>
+  </div>
+</section>
+
+<section id="embodiments" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Same motion, other robots</p>
+    <h2 class="section-title">Cross-embodiment</h2>
+    <p class="section-lead">Three random OMOMO clips on every robot and hand of the embodiment table. The G1 variants
+      share one diffusion-prior motion; only the hand and its grasp change.</p>
+    <div id="embodiment-body"></div>
+  </div>
+</section>
+
+<section id="egocentric" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">From the wearer's eyes</p>
+    <h2 class="section-title">Egocentric recording → robot</h2>
+    <p class="section-lead">Additional Aria recordings (not part of the paper's tables). Top: the glasses' RGB camera.
+      Bottom: the robot rendered through the same camera pose. The robot is shorter than the
+      wearer, so its arms enter the frame lower.</p>
+    <div id="ego-body"></div>
+  </div>
+</section>
+
+<section id="failures" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Where it breaks</p>
+    <h2 class="section-title">Failure cases</h2>
+    <p class="section-lead">Randomly drawn failures of MotionStudio.</p>
+    <div class="clip-grid" id="failure-body"></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap footer-row">
+  <img src="assets/img/eth_logo.svg" alt="ETH Zürich" width="140" height="23" />
+  <span>MotionStudio · ETH Zürich. Videos rendered from the evaluation runs; no external resources are loaded.</span>
+</div></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
